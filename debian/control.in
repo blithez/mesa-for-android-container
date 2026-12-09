@@ -1,0 +1,109 @@
+Source: mesa
+Section: graphics
+Priority: optional
+Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Uploaders: Andreas Boll <aboll@debian.org>
+Standards-Version: 4.1.4
+Build-Depends:
+ debhelper-compat (= 13),
+ directx-headers-dev (>= 1.614.1) [linux-amd64 linux-arm64],
+ flatbuffers-compiler [linux-arm64],
+ glslang-tools [@LLVM_ARCHS@],
+ spirv-tools (>= 2024.4~rc1) [@LLVM_ARCHS@],
+ meson (>= 1.4.0),
+ pkgconf,
+ libdrm-dev (>= 2.4.121),
+ libx11-dev,
+ libxxf86vm-dev,
+ libexpat1-dev,
+ libflatbuffers-dev [linux-arm64],
+ libsensors-dev [!hurd-any],
+ libxfixes-dev,
+ libxext-dev,
+ libva-dev (>= 1.6.0) [linux-any] <!pkg.mesa.nolibva>,
+ libvdpau-dev (>= 1.5) [linux-any],
+ libvulkan-dev [@LLVM_ARCHS@],
+ x11proto-dev,
+ linux-libc-dev (>= 2.6.31) [linux-any],
+ libx11-xcb-dev,
+ libxcb-dri2-0-dev (>= 1.8),
+ libxcb-glx0-dev (>= 1.8.1),
+ libxcb-xfixes0-dev,
+ libxcb-dri3-dev,
+ libxcb-present-dev,
+ libxcb-randr0-dev,
+ libxcb-shm0-dev,
+ libxcb-sync-dev,
+ libxrandr-dev,
+ libxshmfence-dev (>= 1.1),
+ libxtensor-dev [linux-arm64],
+ libzstd-dev,
+ python3,
+ python3-mako,
+ python3-ply,
+ python3-yaml,
+ python3-pycparser [arm64 armhf],
+ python3-setuptools,
+ flex,
+ bison,
+ libelf-dev [@LLVM_ARCHS@],
+ libwayland-dev (>= 1.15.0) [linux-any],
+ libwayland-egl-backend-dev (>= 1.15.0) [linux-any],
+ llvm-@LLVM_VERSION@-dev [@LLVM_ARCHS@],
+ libclang-@LLVM_VERSION@-dev [@LLVM_ARCHS@],
+ libclang-cpp@LLVM_VERSION@-dev [@LLVM_ARCHS@],
+ libclc-@LLVM_VERSION@-dev [@LLVM_ARCHS@],
+ libclc-@LLVM_VERSION@ [@LLVM_ARCHS@],
+ wayland-protocols (>= 1.38),
+ zlib1g-dev,
+ libglvnd-core-dev (>= 1.3.2),
+ valgrind [@VALGRIND_ARCHS@],
+ rustc (>= 1.78) [@RUSTICL_ARCHS@],
+ rustfmt [@RUSTICL_ARCHS@],
+ bindgen (>= 0.66.1~) [@RUSTICL_ARCHS@],
+ cbindgen [@RUSTICL_ARCHS@],
+ llvm-spirv-@LLVM_VERSION@ [@RUSTICL_ARCHS@],
+ libllvmspirvlib-@LLVM_VERSION@-dev [@LLVM_ARCHS@],
+ librust-paste-dev [@NVK_ARCHS@],
+ librust-syn-dev (>= 2.0.48) [@NVK_ARCHS@],
+Rules-Requires-Root: no
+Vcs-Git: https://salsa.debian.org/xorg-team/lib/mesa.git
+Vcs-Browser: https://salsa.debian.org/xorg-team/lib/mesa
+Homepage: https://mesa3d.org/
+
+Package: libgl1-mesa-dri
+Section: libs
+Architecture: any
+Pre-Depends: ${misc:Pre-Depends}
+Depends:
+ libgbm1 (= ${binary:Version}) [!hurd-any],
+ libvulkan1 [@LLVM_ARCHS@],
+ ${shlibs:Depends},
+ ${misc:Depends}
+Multi-Arch: same
+Description: free implementation of the OpenGL API -- DRI modules
+ This version of Mesa provides GLX and DRI capabilities: it is capable of
+ both direct and indirect rendering.  For direct rendering, it can use DRI
+ modules from the libgl1-mesa-dri package to accelerate drawing.
+ .
+ This package does not include the OpenGL library itself, only the DRI
+ modules for accelerating direct rendering.
+ .
+ For a complete description of Mesa, please look at the
+ libglx-mesa0 package.
+
+Package: mesa-vulkan-drivers
+Section: libs
+Architecture: @LLVM_ARCHS@
+Pre-Depends: ${misc:Pre-Depends}
+Depends:
+ libvulkan1,
+ ${shlibs:Depends},
+ ${misc:Depends}
+Provides: vulkan-icd
+Multi-Arch: same
+Description: Mesa Vulkan graphics drivers
+ Vulkan is a low-overhead 3D graphics and compute API. This package
+ includes Vulkan drivers provided by the Mesa project.
+
+# vim: tw=0
